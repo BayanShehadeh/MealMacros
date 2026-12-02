@@ -230,6 +230,72 @@ npx expo start -c --tunnel
 
 ---
 
+## Run on Android emulator (Windows)
+
+Use this flow when you closed Cursor, the emulator, and Metro, and want to open the app again.
+
+### 1) Start the emulator
+
+1. Open **Android Studio** → **Device Manager**
+2. Start the **Pixel_8** emulator (or any installed AVD)
+3. Wait until the emulator home screen is ready
+
+### 2) Open a terminal in the project
+
+```powershell
+cd "D:\React Native pro2\MealMacros"
+```
+
+### 3) Set Android paths (needed for each new terminal)
+
+```powershell
+$env:ANDROID_HOME="D:\AndroidSDK"
+$env:PATH="D:\AndroidSDK\platform-tools;$env:PATH"
+```
+
+### 4) Confirm the emulator is connected
+
+```powershell
+adb devices
+```
+
+You should see something like:
+
+```text
+emulator-5554   device
+```
+
+### 5) Run the app
+
+```powershell
+npx expo start --android
+```
+
+This starts Metro and opens the project in **Expo Go** on the emulator.
+
+> First time only: install **Expo Go SDK 58** on the emulator if it is missing.
+
+### Live reload while coding
+
+Yes — with Metro running and the emulator open, most code changes appear **immediately** on the emulator screen (Fast Refresh).
+
+1. Keep `npx expo start --android` running
+2. Edit the code and save (`Ctrl+S`)
+3. The emulator updates within a few seconds
+
+If a change does not show:
+
+- Press `r` in the Metro terminal, or
+- Press `R` twice inside the emulator
+
+You usually need a full restart (`Ctrl+C`, then `npx expo start --android` again) only when you:
+
+- install a new package (`npm install ...`)
+- change `app.json` / plugins
+- make deep native changes
+
+---
+
 ## Notes
 
 - **Reminders** use local notifications (not push server). The toggle is hidden on Android in the current Home screen logic (`Platform.OS !== 'android'`).
